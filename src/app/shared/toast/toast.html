@@ -1,0 +1,26 @@
+@if (toastService.toast().visible) {
+    <div class="fixed top-5 right-5 z-50">
+      <div
+        class="flex items-center gap-4 px-6 py-4 rounded-lg shadow-lg animate-slide-in"
+        [ngClass]="{
+          'bg-green-600': toastService.toast().tipo === 'success',
+          'bg-red-600': toastService.toast().tipo === 'error',
+          'bg-yellow-500': toastService.toast().tipo === 'warning'
+        }"
+      >
+        <div class="flex items-center justify-center w-8 h-8 rounded-full bg-white/90" >
+          ✓
+        </div>
+  
+        <div>
+          <p class="font-semibold text-white/90">
+            {{ toastService.toast().titulo }}
+          </p>
+          <p class="text-sm text-white/90">
+            {{ toastService.toast().mensaje }}
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+  
